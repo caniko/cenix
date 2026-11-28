@@ -9,6 +9,6 @@ Reference: GrapheneOS `platform_packages_apps_Launcher3`, branch `17`, commit `e
 | Launch | `LauncherApps.startShortcut` for the matching profile | `AOSP_EMU` |
 | Incoming pin | Valid `PinItemRequest`, explicit Add/Cancel, accept before durable placement | `AOSP_EMU` |
 | Context actions | Transient Kotlin popup; app info and uninstall use Android surfaces | `AOSP_EMU` |
-| Reconciliation | Shortcut callback resolves live enabled IDs, normalizes mixed folders, and synchronizes platform pins idempotently | host tests, `AOSP_EMU` |
+| Reconciliation | Shortcut callback resolves live enabled IDs, normalizes mixed folders, and syncs platform pins idempotently | host tests, `AOSP_EMU` |
 
-Final P2B proof is clean commit `9ab9e1af37f9b90d6dc9d86b4f700a6e9e821856`. Five normal AOSP API 35 runs, forced RTL, and 1.3x font scale passed. No physical `mustang`, GrapheneOS, or TalkBack claim is made.
+Final P2B proof: clean commit `9ab9e1af37f9b90d6dc9d86b4f700a6e9e821856`. Five normal AOSP API 35 runs, forced RTL, and 1.3x font scale passed. No claims for physical `mustang`, GrapheneOS, or TalkBack.

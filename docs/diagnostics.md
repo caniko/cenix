@@ -1,6 +1,6 @@
 # Diagnostics
 
-Events go to logcat tag `cenix` and a 64KiB × 4 file ring under `filesDir/diag/`.
+Events go to logcat tag `cenix` and a 64KiB × 4 file ring in `filesDir/diag/`.
 
 | EventId | When |
 | --- | --- |
@@ -23,4 +23,4 @@ Events go to logcat tag `cenix` and a 64KiB × 4 file ring under `filesDir/diag/
 
 Release/dogfood set `BuildConfig.REDACT_LOGS=true`. Keys containing `package`, `class`, `label`, `query`, `profile`, `component`, `title`, `serial`, `user`, `shortcut`, `widget`, or `provider` become `[redacted]`.
 
-The HOME root's "Export diagnostics" accessibility action opens a SAF `CreateDocument` export. Header is `version`, `buildType`, `commit`, `schema`. Export is user-triggered only.
+User-triggered only: the HOME root's "Export diagnostics" accessibility action opens a SAF `CreateDocument` export with header `version`, `buildType`, `commit`, `schema`.
