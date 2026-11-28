@@ -1,6 +1,6 @@
 # Harbor follow-ups
 
-Cenix consumes published remotes only. Do not edit Harbor, Canix, or Fleetix from this work.
+Cenix uses only published remotes. Do not edit Harbor, the fleet configuration repository, or the fleet inventory repository for this work.
 
 ## Pins
 
@@ -9,14 +9,14 @@ Cenix consumes published remotes only. Do not edit Harbor, Canix, or Fleetix fro
 | harbor-rs | `35ebc37423ff391e117cf4417390e4b862e48cdc` |
 | harbor-android | `6a794b412b62bc45309b2ac3a08d105bad1bffce` |
 
-Local harbor-rs checkout may be ahead (`a49c2554…`). Cenix stays on the flake pin.
+The local harbor-rs checkout may be ahead (`a49c2554…`); Cenix keeps the flake pin.
 
 ## Used as-is
 
 From harbor-android `lib/default.nix`: `mkAndroidSdk`, `mkAndroidApk`, `mkAndroidDevShell`, `mkAndroidDeviceTools` (also on devshell `PATH` for the device scripts).
 From harbor-rs: `mkToolchain`, `mkCross`, `mkDevShells`.
 
-Cenix adds a second `mkAndroidSdk` composition (`includeEmulator` / `includeSystemImages`) for `devShells.emulator` only. That is flake wiring, not a new Harbor API.
+Cenix wires a second `mkAndroidSdk` composition (`includeEmulator` / `includeSystemImages`) only into `devShells.emulator`. No new Harbor API.
 
 ## Not invented
 
@@ -24,9 +24,6 @@ No Cenix-specific Harbor helpers. UniFFI generate/check, APK audit, 16K page che
 
 ## Later (Harbor, not this repo)
 
-If more projects want an emulator SDK flavor, that belongs in harbor-android. Not needed for this slice.
+This slice needs no shared emulator SDK flavor. If more projects want one, add it in harbor-android.
 
-`mkAndroidDeviceTools` (android-device enroll/verify) is consumed from the
-pinned harbor-android rev, on devshell `PATH`, with Cenix-side
-`CENIX_DEVICE_DEF` support in `scripts/device-smoke.sh`. The smoke script
-still falls back to its inline checks when the helper is absent.
+The pinned harbor-android `mkAndroidDeviceTools` supplies `android-device` (android-device enroll/verify) on the devshell `PATH`. With `CENIX_DEVICE_DEF`, `scripts/device-smoke.sh` requires that helper and refuses mismatches. Without a definition, it uses the explicit serial and inline checks.
