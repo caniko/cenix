@@ -30,8 +30,9 @@ Claim byte-identical APKs only if that file reports a match.
 
 GitHub `host.yml` keeps host reports even on failure. Only after the gates pass
 does it keep the unsigned APK, SBOM, license report, and reproducibility record.
-Artifact names include the source SHA and run attempt. The persistent emulator
-job runs only on default-branch pushes and never runs PR code. Neither job has signing secrets or write permissions.
+Artifact names include the source SHA and run attempt. The emulator job runs on
+an ephemeral GitHub-hosted Ubuntu 24.04 runner only on default-branch pushes and
+never runs PR code. Neither job has signing secrets or write permissions.
 
 Release evidence still required: an actual GitHub run/artifact for the release source,
 F-Droid lint/build and independent rebuild verification, protected signing with the intended

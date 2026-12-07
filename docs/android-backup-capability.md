@@ -43,7 +43,7 @@ Any installable app may declare a `BackupAgent`. The backup transport and user c
 ## Cenix P5C use of the public boundary
 
 - Transport carries one bounded JSON artifact, not SQLite.
-- Kotlin parses and maps profiles; Rust sees only typed snapshots/commands.
+- `BackupJsonCodec` passes bounded UTF-8 JSON bytes to Rust's `decodeBackupEnvelope` for backup validation/decoding, while Kotlin maps profiles and the workspace UniFFI API stays typed (`WorkspaceSnapshot`/`WorkspaceCommand`).
 - Personal and work are logical slots. Manual work import requires explicit mapping. Automatic transport backup defaults to personal only. The backup format rejects private-profile data.
 - Widget IDs rebind only through the public host-restored broadcast and the existing Room widget journal.
 - Emergency and native-absent HOME never parse restore input.

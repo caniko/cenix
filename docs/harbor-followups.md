@@ -4,19 +4,14 @@ Cenix uses only published remotes. Do not edit Harbor, the fleet configuration r
 
 ## Pins
 
-| Input | Flake rev |
-| --- | --- |
-| harbor-rs | `35ebc37423ff391e117cf4417390e4b862e48cdc` |
-| harbor-android | `6a794b412b62bc45309b2ac3a08d105bad1bffce` |
-
-The local harbor-rs checkout may be ahead (`a49c2554…`); Cenix keeps the flake pin.
+Exact pinned revisions for `harbor-rs` and `harbor-android` live in `flake.lock`; Cenix keeps those flake pins rather than tracking local checkouts.
 
 ## Used as-is
 
 From harbor-android `lib/default.nix`: `mkAndroidSdk`, `mkAndroidApk`, `mkAndroidDevShell`, `mkAndroidDeviceTools` (also on devshell `PATH` for the device scripts).
 From harbor-rs: `mkToolchain`, `mkCross`, `mkDevShells`.
 
-Cenix wires a second `mkAndroidSdk` composition (`includeEmulator` / `includeSystemImages`) only into `devShells.emulator`. No new Harbor API.
+Cenix wires `mkAndroidSdk` emulator compositions (`includeEmulator` / `includeSystemImages`) into `devShells.emulator` (`google_apis`) and `devShells.emulator-aosp` (`default` AOSP). No new Harbor API.
 
 ## Not invented
 

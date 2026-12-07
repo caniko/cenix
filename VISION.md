@@ -75,8 +75,9 @@ P1–P4 cover the typed launcher and shell, folders, shortcuts, widgets, and
 profile boundary. P5A adds grid and package-lifecycle settings. P5B adds
 user-authorized notification dots, automatic new-app placement, wallpaper
 appearance, dynamic colours and public adaptive themed icons. The
-[gaps list](docs/gaps.md) tracks the evidence still needed for
-disabled/suspended chrome, a TalkBack pass and external backup-transport proof.
+[gaps list](docs/gaps.md) tracks the remaining work for disabled/suspended
+chrome beyond P5A's visible AOSP states, a TalkBack pass, and external
+backup-transport proof.
 Signature-level features stay omitted.
 
 ## Place in the fleet

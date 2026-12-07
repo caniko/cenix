@@ -206,8 +206,9 @@ zero mutating device commands; success issues exactly one
 
 - Read-only USB detection found a Pixel 10 Pro XL (`mustang`, `arm64-v8a`,
   foreground user 10, build `2026091001`). Because `ro.grapheneos.version` is
-  empty on this device, OS identity uses the explicit `CENIX_GOS_VERSION`
-  expectation and build reporting rather than that property.
+  empty on this device, the smoke script requires an explicit
+  `CENIX_EXPECTED_BUILD` value and checks that the build display ID matches
+  (build matching rather than OS identity attestation).
 - New `harbor-android.lib.mkAndroidDeviceTools` tools enroll/verify runtime JSON
   definitions, keep serials out of the store, require USB transport, and refuse
   overwrites. New Harbor eval-level and runtime checks cover them; the runtime

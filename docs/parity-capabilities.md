@@ -28,7 +28,7 @@ Evidence keys: `SRC` = Launcher3 source, `API` = public SDK, `AOSP_EMU` = isolat
 | Notification dots | `USER_AUTHORIZED` | P5B implemented | public `NotificationListenerService`; exact emulator evidence pending final matrix |
 | Package add/update/remove | `INSTALLABLE_PUBLIC` | done | `LauncherApps.Callback`; `emu` |
 | Automatic new-app placement | `INSTALLABLE_PUBLIC` | P5B implemented | installer session callbacks plus typed workspace placement; emulator evidence pending final matrix |
-| Disabled / suspended apps | `INSTALLABLE_PUBLIC` | partial | callbacks; no dedicated UI |
+| Disabled / suspended apps | `INSTALLABLE_PUBLIC` | partial | P5A verified visible "Suspended"/"Disabled" states (`AOSP_EMU`); fuller chrome/controls and `GOS_DEV` device proof pending |
 | Work profiles | `INSTALLABLE_PUBLIC` | done | typed discovery, tabs, quiet/unquiet, apps, shortcuts, DPC-allowed widgets, reconciliation; `api`+`emu` |
 | Private Space | `ROLE_HOME_GATED` | public boundary | public API 35 permission/type/access, isolated section and lock-time leakage policy; `api`+`emu` |
 | App locking | `SIGNATURE_OR_SYSTEM` | omitted | `LOCK_APPS` in `src` |

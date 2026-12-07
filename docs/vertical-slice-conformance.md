@@ -72,7 +72,7 @@ Final P5A production evidence: clean implementation commit `235a0e5fb6ec453728fb
 | 4 | `emulator-5586` | 1353s | `AOSP_EMU` |
 | 5 | `emulator-5608` | 1234s | `AOSP_EMU` |
 
-The same commit and APK passed forced RTL (`emulator-5598`) and font scale 1.3 (`emulator-5580`). Two clean unsigned release builds matched byte-for-byte (SHA-256 `4edb1da171e7848d475ccdd22fceb2d36a738c2822b466811efa6dc3324313dd`); the linked CycloneDX SBOM validated 326 components. See [Settings, grid, and package conformance](settings-grid-package-conformance.md). Artifacts: local archive `cenix-p5a-final-235a0e5`. This is `AOSP_EMU`, never `GOS_DEV`; no physical mustang, TalkBack certification, or Macrobenchmark evidence exists.
+The same commit and APK passed forced RTL (`emulator-5598`) and font scale 1.3 (`emulator-5580`). Two clean unsigned release builds matched byte-for-byte (SHA-256 `4edb1da171e7848d475ccdd22fceb2d36a738c2822b466811efa6dc3324313dd`); the linked CycloneDX SBOM validated 326 components. See [Settings, grid, and package conformance](settings-grid-package-conformance.md). Historical run ID (not retained in this repository): `cenix-p5a-final-235a0e5`. This is `AOSP_EMU`, never `GOS_DEV`; no physical mustang, TalkBack certification, or Macrobenchmark evidence exists.
 
 Final P4 production evidence: clean implementation commit `d0f41c640646d5c8ac83d1b43c09b2964d9c7752`, AOSP API 35 `default` x86_64 image revision 2, debug APK SHA-256 `f92d79b11dce320af796e29c06a67c5bd728d65b85fa2d1e4807603a80b97124`.
 
@@ -84,7 +84,7 @@ Final P4 production evidence: clean implementation commit `d0f41c640646d5c8ac83d
 | 4 | `emulator-5574` | 1264s | `AOSP_EMU` |
 | 5 | `emulator-5606` | 1239s | `AOSP_EMU` |
 
-The full suite passed forced RTL at test-only descendant `7c2296d539855dd15d885b60bf7ab6028ca1e6df` (`emulator-5586`) and font scale 1.3 at test-only descendant `2635177c069b7ed43834e9ea6e322eb51a93c060` (`emulator-5608`). Production code did not change after the canonical implementation commit. At `2635177`, two clean unsigned release builds matched byte-for-byte (SHA-256 `4be5b24ddf2e7077c757b134ad86304e5cae6353df0582b03e0dc80564991f1a`), and the linked CycloneDX SBOM validated 326 components. Artifacts: local archive `cenix-p4-final/{repeat-d0f41c6,rtl-7c2296d,font-1.3-2635177}`. This is `AOSP_EMU`, never `GOS_DEV`; no physical mustang, TalkBack certification, or Macrobenchmark evidence exists.
+The full suite passed forced RTL at test-only descendant `7c2296d539855dd15d885b60bf7ab6028ca1e6df` (`emulator-5586`) and font scale 1.3 at test-only descendant `2635177c069b7ed43834e9ea6e322eb51a93c060` (`emulator-5608`). Production code did not change after the canonical implementation commit. At `2635177`, two clean unsigned release builds matched byte-for-byte (SHA-256 `4be5b24ddf2e7077c757b134ad86304e5cae6353df0582b03e0dc80564991f1a`), and the linked CycloneDX SBOM validated 326 components. Historical run IDs (not retained in this repository): `cenix-p4-final/{repeat-d0f41c6,rtl-7c2296d,font-1.3-2635177}`. This is `AOSP_EMU`, never `GOS_DEV`; no physical mustang, TalkBack certification, or Macrobenchmark evidence exists.
 
 Final P3 evidence: clean implementation commit `735286c011cf2559bc31d5a7aaf1f277d6ef5e7c`, AOSP API 35 `default` x86_64 image revision 2, debug APK SHA-256 `37885e2ab618120ef75acc81772f6549b309579b88e188f328b3e2cfb0c55b90`.
 
@@ -108,7 +108,7 @@ Final P2B evidence: clean commit `9ab9e1af37f9b90d6dc9d86b4f700a6e9e821856`, AOS
 | 4 | `emulator-5596` | 744s | `AOSP_EMU` |
 | 5 | `emulator-5584` | 783s | `AOSP_EMU` |
 
-The same commit passed the full flow with forced RTL (`emulator-5584`) and 1.3x font scale (`emulator-5584`). Artifacts: local archive `cenix-p2b-final/{repeat-9ab9e1a-final,rtl-9ab9e1a,large-font-9ab9e1a}`. This is `AOSP_EMU`, never `GOS_DEV`.
+The same commit passed the full flow with forced RTL (`emulator-5584`) and 1.3x font scale (`emulator-5584`). Historical run IDs (not retained in this repository): `cenix-p2b-final/{repeat-9ab9e1a-final,rtl-9ab9e1a,large-font-9ab9e1a}`. This is `AOSP_EMU`, never `GOS_DEV`.
 
 Final P2A evidence: clean commit `0e0755dbe3dde4e0d651437b2d01aea28610bb99`, AOSP API 35 default x86_64 image revision 2, debug APK SHA-256 `590c5493c57e2351749093d57f67d35515d46acf1786d6e8c4a9c5d7660b6ea9`.
 

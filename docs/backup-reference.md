@@ -71,8 +71,10 @@ names, order and assignments; work rows reference only the work taxonomy. The jo
 the scoped drawer snapshot and real target refs, so replay replaces per-profile definitions
 without re-deriving serials. Replay restores drawer mode and taxonomy in one all-or-nothing
 write. Only unversioned journals (the superseded dev shape) skip drawer replay with a warning
-in the log. Malformed versioned journals fail loudly; Cenix never reports a successful drawer replay for a corrupt versioned journal.
-Workspace replacement still completes rather than trapping startup in failed reconciliation.
+in the log so restore can still finish. Malformed versioned journals fail loudly:
+the workspace replacement transaction has already committed, but failed versioned
+replay prevents restore completion, triggers emergency mode, and never reports a
+successful drawer replay.
 
 Verification: `BackupJsonCodecTest`, `DrawerBackupTest`, and the Rust backup tests cover
 wire roundtrips, legacy import, work exclusion, remapping and absent-pack fallback. These tests
@@ -89,7 +91,7 @@ qualification remains a device gate.
 
 Disk and transport use one UTF-8 JSON document with a finite schema version, finite arrays and finite string lengths. Size must be below `FullBackupDataOutput.getQuota()`.
 
-UniFFI stays typed (`WorkspaceSnapshot`, `WorkspaceCommand`, `WorkspaceTransition`, `ProfileDescriptor`). Kotlin parses JSON; it never crosses the FFI as a string or byte blob.
+The workspace UniFFI surface stays typed (`WorkspaceSnapshot`, `WorkspaceCommand`, `WorkspaceTransition`, `ProfileDescriptor`). Separately, the Rust backup codec (`BackupJsonCodec` → `decodeBackupEnvelope`) accepts bounded UTF-8 JSON bytes across UniFFI for envelope validation/decoding.
 
 `appWidgetId` remains Room-only, keyed by launcher `item_id`.
 

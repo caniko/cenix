@@ -3,7 +3,7 @@
 ## Still out
 
 - Occupied-cell swap
-- Disabled / suspended chrome (`INSTALLABLE_PUBLIC`; needs `API` + `AOSP_EMU` evidence)
+- Disabled / suspended chrome beyond P5A's visible "Suspended"/"Disabled" states on AOSP (`INSTALLABLE_PUBLIC`; P5A verified visible states on `AOSP_EMU`, while fuller Launcher3-parity chrome/controls and `GOS_DEV` device proof remain outstanding)
 - TalkBack pass (`INSTALLABLE_PUBLIC`; needs `AOSP_EMU` then `GOS_DEV`). TalkBack certification remains unclaimed.
 - Recents / Quickstep (`SIGNATURE_OR_SYSTEM`; privileged, omitted — do not claim)
 - Remaining Private Space chrome beyond the public HOME section and lock presentation
