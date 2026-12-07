@@ -30,4 +30,4 @@ Impure debug APK: `nix build .#apk-debug` (`mkAndroidApk`, sandbox off).
 
 `minSdk`/`compileSdk`/`targetSdk` are 35. Room is the only durable store. Emergency mode never imports generated UniFFI types.
 
-Decisions: `docs/adr/`. Feature classes: `docs/parity-capabilities.md`.
+Decisions: [`docs/adr/`](docs/adr/README.md). Feature classes: [`docs/parity-capabilities.md`](docs/parity-capabilities.md). Documentation index: [docs/README.md](docs/README.md). Vision: [VISION.md](VISION.md).

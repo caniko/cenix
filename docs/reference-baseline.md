@@ -1,13 +1,13 @@
 # GrapheneOS Launcher3 reference baseline
 
-Inspected 2026-08-23. Source inventory, not a device observation, unless noted.
+Inspected 2026-08-23. Unless noted, this is source inventory, not a device observation.
 
 ## Pin
 
 | Field | Value |
 | --- | --- |
 | Remote | `https://github.com/GrapheneOS/platform_packages_apps_Launcher3` |
-| Branch | `17` (HEAD of this branch at inspect time) |
+| Branch | `17` (branch HEAD at inspection) |
 | Commit | `e5fde8f4368539554b07ee136abd27bc7b4284c1` (`fixup! don't reserve space for quick search bar`, 2026-07-03) |
 | GrapheneOS release | `2026081300` ([releases](https://grapheneos.org/releases#2026081300); Pixel 10 Pro XL / `mustang` is a supported target) |
 | Android line | GrapheneOS Android 17 (release notes for `2026081300`) |
@@ -16,9 +16,9 @@ Inspected 2026-08-23. Source inventory, not a device observation, unless noted.
 
 ## Device observation
 
-No `mustang` was attached. Build fingerprint, live density, and the grid the stock launcher picks on that panel are **unobserved**.
+No `mustang` was attached at inspection. Build fingerprint, live density, and the stock launcher's grid choice on that panel are **unobserved**.
 
-Emulator used for the vertical slice: AOSP API 35 `google_apis` x86_64 AVD `cenix-api35`, 320×640 px dump. That is not GrapheneOS and not `mustang`.
+Vertical-slice emulator: AOSP API 35 `google_apis` x86_64 AVD `cenix-api35`, 320×640 px dump. Neither GrapheneOS nor `mustang`.
 
 ## Source inventory (commit above)
 
@@ -46,12 +46,12 @@ Grids (`res/xml/device_profiles.xml`), phone category only for v1:
 | `6_by_5` | 5×6 | 6 | **tablet — out of v1** |
 | `desktop_6_by_5` | 5×6 | 6 | **desktop — out of v1** |
 
-GrapheneOS deltas visible on `17`: no reserved hotseat search bar; 4×5 grid; Private Space “Install in private” shortcut removed.
+GrapheneOS changes on `17`: no reserved hotseat search bar; 4×5 grid; removed Private Space “Install in private” shortcut.
 
 ## Profiles
 
-Source has work-profile and Private Space UI. Default user is personal. Cenix implements typed work chrome and the public third-party HOME Private Space boundary documented in `private-space-capability.md`.
+The source includes work-profile and Private Space UI. The personal user is the default. Cenix implements typed work chrome and the public third-party HOME Private Space boundary in `private-space-capability.md`.
 
 ## Product copy rule
 
-Cenix copies user-visible HOME behavior where public APIs allow it. It does not copy AOSP Java. Quickstep/Recents parity is not claimed.
+Cenix copies user-visible HOME behavior where public APIs allow, not AOSP Java. Cenix claims no Quickstep/Recents parity.

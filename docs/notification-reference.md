@@ -9,11 +9,11 @@ Reference: GrapheneOS Launcher3 branch `17`, commit `e5fde8f4368539554b07ee136ab
 | Badge eligibility | `NotificationListener.notificationIsValidForUI` | Require ranking `canShowBadge`; omit group summaries, empty title/text, and ongoing notifications on the legacy default channel. |
 | Profile identity | `PackageUserKey.fromNotification` | Key transient state by package name plus stable Android user serial. |
 | UI surfaces | `popup/PopupDataProvider.java`; `BubbleTextView.java`; `FolderIcon.java` | Apply dots to All Apps, workspace, hotseat, folder aggregate, open folders, and matching pinned shortcuts. |
-| Pinned shortcut match | `PopupDataProvider.getDotInfoForItem` | Match public `Notification.shortcutId`. Launcher3's stored person-key fallback is not copied because public `ShortcutInfo` has no person-key getter. |
-| Disconnect | `NotificationListener.onListenerDisconnected` | Clear the complete transient map immediately. |
+| Pinned shortcut match | `PopupDataProvider.getDotInfoForItem` | Match public `Notification.shortcutId`. Skip Launcher3's stored person-key fallback: public `ShortcutInfo` has no person-key getter. |
+| Disconnect | `NotificationListener.onListenerDisconnected` | Immediately clear the entire transient map. |
 
-Notification keys, titles, text, people, package identities, and counts are not logged, exported, or persisted. Cenix retains only a bounded in-memory package/profile count and bounded shortcut-ID set, and clears affected state on authorization loss, profile inaccessibility, package removal, reset, and emergency mode.
+Cenix never logs, exports, or persists notification keys, titles, text, people, package identities, or counts. It keeps only a bounded in-memory package/profile count and bounded shortcut-ID set, clearing affected state on authorization loss, profile inaccessibility, package removal, reset, and emergency mode.
 
-The context popup does not show notification content. The pinned source tree has dot projection but no current notification-row view implementation under `src/com/android/launcher3`; source comments and logging constants alone are not parity proof.
+The context popup shows no notification content. The pinned source has dot projection but no current notification-row view implementation under `src/com/android/launcher3`. Source comments and logging constants alone don't prove parity.
 
-Final AOSP emulator and release evidence is recorded in [Notification and appearance conformance](notification-appearance-conformance.md).
+See [Notification and appearance conformance](notification-appearance-conformance.md) for final AOSP emulator and release evidence.
