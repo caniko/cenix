@@ -3,14 +3,14 @@
 Contract only until you attach a mustang.
 
 ```bash
-CENIX_GOS_SERIAL=<serial> CENIX_GOS_VERSION=<verified-version> scripts/grapheneos-device-conformance.sh
+CENIX_GOS_SERIAL="$SERIAL" CENIX_GOS_VERSION="$VERIFIED_VERSION" scripts/grapheneos-device-conformance.sh
 ```
 
 Requires:
 
 - `adb` authorized
 - `ro.product.device=mustang`
-- GrapheneOS (checks `ro.grapheneos.version`)
+- GrapheneOS (checks `ro.grapheneos.version`; the read-only runner refuses devices with an empty `ro.grapheneos.version`)
 - independently supplied expected GrapheneOS version matching the device property
 
 The runner installs no APKs, claims no parity, and excludes the AOSP emulator.

@@ -15,7 +15,7 @@ The AOSP emulator is neither GrapheneOS nor a Pixel 10 Pro XL (`mustang`).
 ## In this tree
 
 - Typed UniFFI workspace reducer and filter; no retained Rust workspace state (`API`)
-- Room v7: normalized workspace, settings, application, shortcut, folder, member, widget, and pending-widget-operation tables; tested migrations through v7 (`API`)
+- Room v10: normalized workspace, settings, application, shortcut, folder, member, widget, pending-widget-operation, and restore-journal tables (journal introduced in v9, drawer replay payload added in v10; tested migrations through v10) (`API`)
 - Custom `WorkspacePager`, `CellLayout`, `HotseatView`, visual page indicator, and internal `DragLayer` (`API`)
 - Dynamic trailing-page lifecycle and deterministic occupied-cell reorder (`API`)
 - Full-screen wallpaper-backed HOME and separate All Apps surfaces with swipe, Back, HOME-intent, IME, and accessibility transitions (`API`, `AOSP_EMU`)
@@ -45,7 +45,7 @@ The AOSP emulator is neither GrapheneOS nor a Pixel 10 Pro XL (`mustang`).
 - P5C forced-RTL and 1.3x font-scale full suites passed at the same commit (`AOSP_EMU`)
 - P5C local-transport clean-data restore, source reboot, fresh-AVD SAF import, and target reboot passed; external transport behavior remains unclaimed (`AOSP_EMU`)
 - P5C byte-identical unsigned release APK SHA-256 `fe65d2258e15251b6fedd8a366b527ca115b04ec3a80f85f9b251024da2e8092`; its validated CycloneDX SBOM contains 326 components
-- Crash-loop 3/60s process-local; user/native persist emergency (`API`, host tests)
+- Crash-loop 3/60s failure window is Room-backed when the database opens (falling back to process-local only if DB open fails); user/native persist emergency (`API`, host tests)
 - Diagnostics: redacted events, SAF export, 64KiB×4 ring (`API`)
 - Isolated AVD name `cenix-ci-$RUN_ID`; refuse shared `cenix-api35` unless `CENIX_ALLOW_SHARED_AVD=1`
 - GrapheneOS runner: `scripts/grapheneos-device-conformance.sh` (authorized serial, `mustang`, and independently supplied exact version checks only)

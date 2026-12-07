@@ -40,7 +40,7 @@ Exclude:
 | Include list | `res/xml/backupscheme.xml` databases + `com.android.launcher3.prefs.xml` + `downgrade_schema.json` | Explicitly include only the JSON artifact, not caches or `backup.db` | `INSTALLABLE_PUBLIC` | `SRC` |
 | Incremental KV | `src/com/android/launcher3/LauncherBackupAgent.java` empty `onBackup` / `onRestore` | Same: no key/value records | `INTENTIONALLY_OMITTED` | `SRC`, `API` |
 | Full backup | `BackupAgent.onFullBackup(FullBackupDataOutput)` | Honor `getQuota()` / `getTransportFlags()`; abort on `onQuotaExceeded` | `TRANSPORT_CONTROLLED` | `API` |
-| Restore complete | `LauncherBackupAgent.onRestoreFinished` → `RestoreDbTask.setPending` | Journal pending import in Room v9; apply on first healthy start, not inside the agent | `INSTALLABLE_PUBLIC` | `SRC` |
+| Restore complete | `LauncherBackupAgent.onRestoreFinished` → `RestoreDbTask.setPending` | Journal pending import in Room v10 (journal introduced in v9, drawer replay payload added in v10); apply on first healthy start, not inside the agent | `INSTALLABLE_PUBLIC` | `SRC` |
 | Deferred sanitize | `src/com/android/launcher3/provider/RestoreDbTask.kt` | Typed UniFFI plan + one Room transaction; no copied SQL sanitize | `INSTALLABLE_PUBLIC` | `SRC` |
 | Personal serial | `RestoreDbTask.sanitizeDB` default `profileId` → current `Process.myUserHandle` serial | Logical `personal` slot → current personal serial | `INSTALLABLE_PUBLIC` | `SRC`, `API` |
 | Work serial | `BackupManager.getUserForAncestralSerialNumber` | Manual import requires an explicit logical `work` → available managed-profile mapping; transport backup excludes work identities by default | `TRANSPORT_CONTROLLED` | `SRC`, `API` |
@@ -49,7 +49,7 @@ Exclude:
 | Widget host restore | `AppWidgetsRestoredReceiver.java`; `ACTION_APPWIDGET_HOST_RESTORED` | Accept only Cenix host ID and equal arrays; canonical transport has no trusted old IDs, so unmatched instances remain placeholders and host recovery reclaims their IDs | `USER_AUTHORIZED` | `SRC`, `API` |
 | Widget flags | `LauncherAppWidgetInfo.FLAG_ID_NOT_VALID`, `FLAG_PROVIDER_NOT_READY`, `FLAG_UI_NOT_READY` | Removable placeholder until bind/setup; no fabricated `RemoteViews` | `USER_AUTHORIZED` | `SRC`, `API` |
 | File items | `WorkspaceItemProcessor.processFileSystemItem` deletes restored file items | Never encode file URIs | `INTENTIONALLY_OMITTED` | `SRC` |
-| Grid copy table | `src/com/android/launcher3/model/GridBackupTable.java` | JSON + Room v9 journal replace in-DB table copies | `INTENTIONALLY_OMITTED` | `SRC` |
+| Grid copy table | `src/com/android/launcher3/model/GridBackupTable.java` | JSON + Room v10 journal (introduced in v9, drawer replay added in v10) replace in-DB table copies | `INTENTIONALLY_OMITTED` | `SRC` |
 | Restore metrics | `quickstep/.../LauncherRestoreEventLoggerImpl.kt` (`BackupRestoreEventLogger`, SystemApi) | Do not call | `SIGNATURE_OR_SYSTEM` | `SRC`, `SYSTEM` |
 | Organizer layout blobs | `src/com/android/launcher3/util/LayoutImportExportHelper.kt` | Do not call | `INTENTIONALLY_OMITTED` | `SRC` |
 | `BackupManager.requestRestore` | public, `@Deprecated` | Do not call | `INTENTIONALLY_OMITTED` | `API` |
@@ -89,7 +89,7 @@ write, closes/reopens the database, and verifies replay and journal completion. 
 reconciliation, Cenix enters emergency mode rather than reporting success. Real process-kill/power-loss
 qualification remains a device gate.
 
-Disk and transport use one UTF-8 JSON document with a finite schema version, finite arrays and finite string lengths. Size must be below `FullBackupDataOutput.getQuota()`.
+Disk and transport use one UTF-8 JSON document with a finite schema version, finite arrays and finite string lengths. Size must not exceed the 1 MiB artifact cap and, when `FullBackupDataOutput.getQuota()` is nonnegative, must be `<= FullBackupDataOutput.getQuota()`.
 
 The workspace UniFFI surface stays typed (`WorkspaceSnapshot`, `WorkspaceCommand`, `WorkspaceTransition`, `ProfileDescriptor`). Separately, the Rust backup codec (`BackupJsonCodec` → `decodeBackupEnvelope`) accepts bounded UTF-8 JSON bytes across UniFFI for envelope validation/decoding.
 
